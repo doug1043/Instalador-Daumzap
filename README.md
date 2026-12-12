@@ -150,6 +150,7 @@ Caso escolha a geração de imagens e arquivos para Docker, o instalador criará
 - O arquivo `docker-compose.yaml` será gerado na pasta `/home/deploy`.
 - O arquivo `.env` também estará disponível no mesmo diretório.
 
+<<<<<<< HEAD
 Após a geração dos arquivos:
 
 1. Acesse o Portainer.
@@ -163,11 +164,20 @@ Após a geração dos arquivos:
 ## Projeto Daumzap
 
 Acesse o repositório principal do projeto:
+=======
+### Primeiro acesso
+
+- Usuário padrão: admin@daumzap.com
+- Senha: mudar@123
+
+## Projeto
+>>>>>>> cf3283517e9e841a6ff620c61571e345c9bdb664
 
 [Whaticket-Daumzap](https://github.com/doug1043/Whaticket-Daumzap)
 
 ## Suporte e Informações
 
+<<<<<<< HEAD
 Para mais informações sobre o Daumzap, acesse:
 
 - **Site oficial:** https://daumzap.com.br
@@ -177,3 +187,8 @@ Para mais informações sobre o Daumzap, acesse:
 ---
 
 **Daumzap — Gratuito para todos, sem limitações de licença.**
+=======
+Para mais informações, clique [aqui](https://daumzap.com.br "Daumzap") ou entre em contato por e-mail: contato@daumzap.com.br
+
+
+>>>>>>> cf3283517e9e841a6ff620c61571e345c9bdb664
