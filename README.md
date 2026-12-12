@@ -1,26 +1,39 @@
-![Daumzap](/images/banner.png "Daumzap")
+![Daumzap](/images/banner.png)
+
+# Instalador Daumzap
 
 ## Descrição
 
-O **Instalador Daumzap** oferece várias opções de instalação, seja para servidores VPS, locais ou usando Docker com tunelamento via CloudFlare.
+O **Instalador Daumzap** oferece uma maneira prática e automatizada de instalar o Daumzap em diferentes ambientes, seja em servidores VPS, redes locais ou utilizando Docker com tunelamento via Cloudflare.
 
-### Recursos:
+O instalador foi desenvolvido para simplificar o processo de implantação, configuração e gerenciamento do sistema.
 
-- Instalação automática e fácil
-- Configuração para VPS ou ambientes locais
-- Tunelamento CloudFlare integrado para segurança adicional
+### Recursos
+
+- Instalação automática e simplificada.
+- Compatibilidade com arquiteturas AMD64 e ARM64.
+- Configuração para servidores VPS ou ambientes locais.
+- Suporte a Docker e Portainer.
+- Tunelamento Cloudflare integrado.
+- Configuração personalizada de domínios, portas e conexões.
+
+## Gratuito e de Código Aberto
+
+O **Daumzap é 100% gratuito**, com todos os recursos e funcionalidades liberados.
+
+Não é necessário adquirir licenças, pagar mensalidades ou solicitar chaves de ativação para realizar a instalação e utilizar o sistema.
+
+O usuário é responsável pelos custos de infraestrutura, servidores e serviços de terceiros utilizados em sua instalação.
+
+---
 
 ## Instruções de Instalação
 
-
-### 🔽 **Download do Script de Instalação**
+### Download do Script de Instalação
 
 No terminal do seu servidor, execute os seguintes comandos:
 
-bash
-
-Copiar código
-```
+```bash
 git clone https://github.com/doug1043/Instalador-Daumzap.git
 cd Instalador-Daumzap
 
@@ -37,111 +50,130 @@ sudo ./install-daumzap-amd64
 sudo ./install-daumzap-arm64
 ```
 
-----------
+---
 
-### 🛠 **Execução do Script**
+### Execução do Script
 
-Após executar o script solicitará as seguintes informações:
+Após iniciar o instalador, serão solicitadas algumas informações para configurar o ambiente.
 
-#### 1. **Inserir senha para o usuário Deploy e Banco de Dados**
+#### 1. Senha do usuário Deploy e Banco de Dados
 
--   **Mensagem**: "Insira senha para o usuário Deploy e Banco de Dados (Não utilizar caracteres especiais)"
--   **Explicação**: Aqui, você define uma senha para o usuário _Deploy_, que será criado no seu servidor e onde o sistema será instalado.
+- **Mensagem:** "Insira senha para o usuário Deploy e Banco de Dados (Não utilizar caracteres especiais)."
+- **Explicação:** Define a senha do usuário Deploy, que será criado no servidor e utilizado para hospedar o sistema.
 
-#### 2. **Nome da Instância/Empresa**
+#### 2. Nome da Instância/Empresa
 
--   **Mensagem**: "Informe um nome para a Instância/Empresa (Não utilizar espaços ou caracteres especiais, Utilize letras minúsculas)"
--   **Explicação**: Este nome será usado para definir a pasta do projeto e, no caso de instalação local, também será o nome do domínio personalizado.
+- **Mensagem:** "Informe um nome para a Instância/Empresa (Não utilizar espaços ou caracteres especiais, utilize letras minúsculas)."
+- **Explicação:** Define o nome da pasta do projeto e, em instalações locais, também será utilizado na configuração do domínio personalizado.
 
-#### 3. **Quantidade de Conexões/WhatsApp**
+#### 3. Quantidade de Conexões/WhatsApp
 
--   **Mensagem**: "Informe a Qtde de Conexões/Whats que a instância poderá cadastrar"
--   **Explicação**: Define quantas conexões de WhatsApp o sistema poderá suportar. Recomenda-se um valor acima de 100.
+- **Mensagem:** "Informe a Qtde de Conexões/Whats que a instância poderá cadastrar."
+- **Explicação:** Define o limite de conexões WhatsApp que poderão ser cadastradas na instalação.
 
-#### 4. **Quantidade de Usuários/Atendentes**
+#### 4. Quantidade de Usuários/Atendentes
 
--   **Mensagem**: "Informe a Qtde de Usuários/Atendentes que a instância poderá cadastrar"
--   **Explicação**: Define o número máximo de atendentes. Recomenda-se acima de 100, mas este valor pode ser alterado posteriormente nas configurações.
+- **Mensagem:** "Informe a Qtde de Usuários/Atendentes que a instância poderá cadastrar."
+- **Explicação:** Define o limite de usuários e atendentes que poderão ser cadastrados. Esse valor poderá ser alterado posteriormente nas configurações, conforme a implementação do sistema.
 
-----------
+---
 
-### 🌐 **Seleção do Protocolo**
+### Seleção do Protocolo
 
-O script perguntará qual protocolo usar:
+O instalador solicitará a escolha do protocolo de comunicação:
 
-yaml
-
-Copiar código
-```
+```yaml
 🔗 Selecione o protocolo a ser usado:
 1) HTTP
 2) HTTPS
-Digite o número correspondente ao protocolo desejado: 
+
+Digite o número correspondente ao protocolo desejado:
 ```
 
--   **Nota**: Para instalações locais, escolha sempre HTTP. Para instalações com acesso externo (via VPS ou tunelamento), escolha HTTPS.
+- **HTTP:** Recomendado para instalações em redes locais.
+- **HTTPS:** Recomendado para instalações com acesso externo, como VPS ou tunelamento Cloudflare.
 
-----------
+---
 
-### 🌍 **Configuração de Domínios**
+### Configuração de Domínios
 
--   **Frontend/Painel**: "Digite o domínio do FRONTEND/PAINEL"
--   **Backend/API**: "Digite o domínio do BACKEND/API"
+Serão solicitados os seguintes domínios:
 
-Caso a instalação seja local, o script também pedirá:
+- **Frontend/Painel:** Endereço utilizado para acessar a interface do sistema.
+- **Backend/API:** Endereço utilizado para comunicação com a API.
 
--   **Domínio Base**: "Digite o domínio base (por exemplo: suamarca.com)"
+Em instalações locais, também será solicitado:
 
-O script irá gerar automaticamente os subdomínios necessários (por exemplo, `api.suamarca.com` e `chat.suamarca.com`).
+- **Domínio Base:** Informe o domínio principal (exemplo: `suamarca.com`).
 
-----------
+O instalador poderá gerar automaticamente os subdomínios necessários, como:
 
-### 🔌 **Configuração de Portas**
+- `chat.suamarca.com`
+- `api.suamarca.com`
 
--   **Frontend**: "Digite a porta do FRONTEND"
--   **Backend**: "Digite a porta do BACKEND"
--   **Redis/Agendamento**: "Digite a porta do REDIS/AGENDAMENTO MSG" (porta padrão: 6379)
+---
 
-----------
+### Configuração de Portas
 
-### 🖧 **Configuração de Rede**
+O instalador solicitará as portas utilizadas pelos serviços:
 
-Se a instalação for local ou com tunelamento, será solicitado o nome da interface de rede:
+- **Frontend:** Porta de acesso ao painel.
+- **Backend:** Porta de comunicação com a API.
+- **Redis/Agendamento:** Porta utilizada pelo Redis e pelo agendamento de mensagens (padrão: `6379`).
 
--   **Mensagem**: "Interfaces de rede e seus endereços IP atuais"
--   **Explicação**: Digite o nome da interface de rede conectada à internet (por exemplo, _eth0_ ou _wlan0_ para Wi-Fi).
+---
 
-----------
+### Configuração de Rede
 
-### ☁️ **Tunelamento Cloudflare**
+Para instalações locais ou com tunelamento, poderá ser solicitado o nome da interface de rede.
 
-Caso a instalação utilize tunelamento via Cloudflare, o script solicitará:
+- **Mensagem:** "Interfaces de rede e seus endereços IP atuais."
+- **Explicação:** Selecione ou informe a interface de rede conectada, como `eth0` ou `wlan0`.
 
--   **TOKEN do tunelamento CloudFlare**: "Informe o TOKEN do tunel CloudFlare"
--   **Link do CloudFlare**: "Insira o link de download do CloudFlare"
+---
 
-Além disso, é necessário verificar se o túnel está ativo diretamente no site da CloudFlare.
+### Tunelamento Cloudflare
 
-----------
+Caso escolha utilizar o tunelamento Cloudflare, serão solicitadas as seguintes informações:
 
-### 🐳 **Instalação via Docker**
+- **Token do túnel Cloudflare:** Token utilizado para autenticar a conexão.
+- **Link do Cloudflare:** Link de download necessário para instalação do componente.
 
-Se a escolha for a geração de imagens Docker, o script criará os arquivos necessários:
+Após a configuração, verifique se o túnel está ativo no painel da Cloudflare.
 
--   O conteúdo do arquivo `docker-compose.yaml` será gerado na pasta `/home/deploy`
--   O arquivo `.env` também estará disponível nesta pasta.
+---
 
-Após a criação, basta acessar o Portainer e importar o conteúdo do arquivo `docker-compose.yaml` junto com o `.env` para iniciar o sistema via Docker.
+### Instalação via Docker
 
-----------
+Caso escolha a geração de imagens e arquivos para Docker, o instalador criará os arquivos necessários para implantação.
 
-Essas informações detalham cada passo necessário para a instalação do sistema, seja em VPS, localmente, com tunelamento Cloudflare ou via Docker.
+- O arquivo `docker-compose.yaml` será gerado na pasta `/home/deploy`.
+- O arquivo `.env` também estará disponível no mesmo diretório.
 
-## Projeto
+Após a geração dos arquivos:
 
-Acesse o diretório do projeto disponível no GitHub:  
+1. Acesse o Portainer.
+2. Crie uma nova Stack.
+3. Importe o conteúdo do arquivo `docker-compose.yaml`.
+4. Configure as variáveis de ambiente utilizando o arquivo `.env`.
+5. Inicie a Stack para implantar o sistema.
+
+---
+
+## Projeto Daumzap
+
+Acesse o repositório principal do projeto:
+
 [Whaticket-Daumzap](https://github.com/doug1043/Whaticket-Daumzap)
 
-## Suporte:
+## Suporte e Informações
 
-Para mais informações, clique [aqui](https://daumzap.com.br "Daumzap") ou entre em contato por e-mail: contato@daumzap.com.br
+Para mais informações sobre o Daumzap, acesse:
+
+- **Site oficial:** https://daumzap.com.br
+- **Instalador:** https://github.com/doug1043/Instalador-Daumzap
+- **E-mail:** contato@daumzap.com.br
+
+---
+
+**Daumzap — Gratuito para todos, sem limitações de licença.**
